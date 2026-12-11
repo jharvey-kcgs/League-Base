@@ -11,14 +11,14 @@ const SECTIONS: Array<{ heading: string; body: string }> = [
     body:
       'League Base is a personal companion app for LCS, LEC, LCK, LPL, CBLOL, and LCP — ' +
       'your favorite team on the home screen, and every other team browsable ' +
-      'by region. A Worlds section covers the international event, with the ' +
-      'qualified teams listed by region.',
+      'by region. A Worlds section covers the international event, with its ' +
+      'brackets and the qualified teams listed by region.',
   },
   {
     heading: 'Where the data comes from',
     body:
-      "Team names, logos, colors, and rosters are compiled from Liquipedia. Live " +
-      'match schedules, results, standings, and VODs come from lolesports.com\u2019s ' +
+      "Team names, logos, colors, and rosters are compiled from Liquipedia " +
+      '(liquipedia.net). Match schedules, results, standings, and VODs come from lolesports.com\u2019s ' +
       'own public data \u2014 free, no account needed. Coverage varies a little by ' +
       'region (see the FAQ for LPL\u2019s VOD situation specifically, and how the ' +
       'Bracket section works during Swiss, Play-Ins, or Playoffs). The Worlds ' +
@@ -36,7 +36,21 @@ const SECTIONS: Array<{ heading: string; body: string }> = [
     heading: 'No account, no server',
     body:
       "Everything runs on your device. There's no login and no custom backend " +
-      '— your favorite team and theme preference are stored locally.',
+      '— your favorite team, theme preference, and a short-lived copy of the ' +
+      'public data you have loaded are stored locally. There are no ads and no tracking.',
+  },
+  {
+    heading: 'Not affiliated with Riot Games',
+    body:
+      "League Base is an unofficial fan project. It isn't endorsed by Riot Games and " +
+      'doesn\u2019t reflect the views or opinions of Riot Games or anyone officially involved ' +
+      'in producing or managing Riot Games properties. Riot Games, and all associated ' +
+      'properties are trademarks or registered trademarks of Riot Games, Inc. Team names ' +
+      'and logos belong to their respective owners.',
+  },
+  {
+    heading: 'Feedback & contact',
+    body: 'Found a wrong roster or a bug? Email JHarvey.appdeveloper@gmail.com.',
   },
 ];
 

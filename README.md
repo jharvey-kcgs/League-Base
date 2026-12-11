@@ -19,6 +19,8 @@ overview for anyone else looking at the repo.*
 11. [TestFlight / Release readiness](#11-testflight--release-readiness)
 12. [Roadmap (genuinely open, not yet built)](#12-roadmap-genuinely-open-not-yet-built)
 
+Also: [Off-season mode](#off-season-mode) (sits between Sections 11 and 12).
+
 League Base is a personal companion app for League of Legends esports —
 **LCS, LEC, LCK, LPL, CBLOL, and LCP**, all in one place. Pick a favorite
 team on first launch and the whole app themes itself around them —
@@ -39,7 +41,7 @@ project depends on, and nothing it collects or transmits about you.
 - A genuine Swiss-format bracket view for LCP — round-by-round, correctly
   grouped by each team's actual record, not just a static list
   (see [The Bracket system](#8-the-bracket-system))
-- 59 teams' worth of roster data across all 6 regions, with explicit TBD /
+- 61 teams of roster data (56 active) across all 6 regions, with explicit TBD /
   RUMOR markers for off-season spots that aren't confirmed yet
   (see [Team data](#7-team-data-teamsjson))
 - A Worlds screen: Play-Ins, Swiss and Knockouts brackets, a qualified-teams
@@ -53,9 +55,9 @@ project depends on, and nothing it collects or transmits about you.
 
 **Where this stands right now:** the app is in **off-season mode** (Worlds
 2026 finished with BLG beating Gen.G 3-1; see [Off-season mode](#off-season-mode)).
-It currently targets **Expo SDK 58** (React Native 0.88, React 19) — older
-SDK 54 references in Section 1 and the gotchas below are kept as history
-and haven't all been re-verified for 58. Every screen and region was
+It currently targets **Expo SDK 58** (React Native 0.88, React 19). The
+Expo Go gotcha below (#3) is kept as history from the SDK 54 days; check
+Expo's docs for what the store Expo Go supports before relying on it. Every screen and region was
 individually clicked through and tested in both light and dark mode during
 the season. The app itself is done in every way that matters — what's left
 is entirely TestFlight logistics (Apple Developer Program enrollment,
@@ -66,10 +68,10 @@ is entirely TestFlight logistics (Apple Developer Program enrollment,
 
 ## 1. Prerequisites
 
-- **Node.js 20 LTS — `20.19.4` or newer.** That's the minimum Expo SDK 54
-  requires; anything below it will fail to start the dev server. Check
-  with `node -v`, and update via [nodejs.org](https://nodejs.org) or
-  `nvm install 20.19.4` if you're on nvm-windows.
+- **Node.js 22 LTS — `22.13` or newer** (or 24.3+). That's the minimum
+  Expo SDK 58 / React Native 0.88 require; anything below it will fail.
+  Check with `node -v`, and update via [nodejs.org](https://nodejs.org) or
+  `nvm install 22` if you're on nvm-windows.
 - [VS Code](https://code.visualstudio.com) (or any editor)
 - The **Expo Go** app on your phone, from the App Store / Play Store — lets
   you preview the app live during development with no build step. See
@@ -168,7 +170,7 @@ assets/
                                      Icons section)
   fonts/                           Rajdhani-Regular.ttf + Rajdhani-Bold.ttf
                                     — active, see Fonts section
-  data/teams.json                  59 teams across 6 regions: colors,
+  data/teams.json                  61 teams (56 active), 6 regions: colors,
                                     logos, socials, full rosters + coaches
                                     — see Team data section
 
@@ -420,7 +422,7 @@ silently stay on the system font even with everything else correct.
 
 ## 7. Team data & teams.json
 
-`assets/data/teams.json` holds **59 teams across 6 regions** (LCS, LEC,
+`assets/data/teams.json` holds **61 teams across 6 regions (56 active)** (LCS, LEC,
 LCK, LPL, CBLOL, LCP), plus one entry per region (display name, logo,
 socials, `teamIds`). Rosters shift constantly, so treat `roster.lastVerified`
 as exactly what it says — a point-in-time snapshot, not a guarantee it's
@@ -648,13 +650,13 @@ initial `npm install` with no arguments (Section 2).
 ### Gotcha #3: Expo Go SDK mismatches
 
 Expo Go's build in the App Store / Play Store sometimes lags behind
-Expo's latest SDK release. This project targets **SDK 54** specifically
-(not 57, the newest one) because that's what the *published* Expo Go app
-actually supports on a physical phone right now — SDK 57 currently only
-runs via `eas go` or simulators. If `create-expo-app` or `expo upgrade`
-ever bumps this project to SDK 57, physical-device Expo Go testing will
-break with an "incompatible" error; step back down with
-`npx expo install expo@"~54.0.0" --fix`.
+Expo's latest SDK release. This project now targets **SDK 58**. When this note was first written
+(SDK 54 era), the *published* Expo Go lagged the newest SDK, and SDK 54
+was chosen because that's what store Expo Go supported on a physical
+phone. The same can happen again: if physical-device Expo Go refuses to
+load the project with an "incompatible" error, use `eas go` / a
+development build, or an iOS simulator, instead. Don't downgrade the SDK
+without checking every dependency first.
 
 ### Gotcha #4: ERESOLVE peer dependency errors
 
@@ -695,7 +697,7 @@ already named correctly — comes up if you split new files out of them.
 ### Gotcha #7: Reanimated 4 needs `react-native-worklets`, not just `react-native-reanimated/plugin`
 
 Hit this bringing in the Drawer (`@react-navigation/drawer` depends on
-Reanimated). SDK 54 installs Reanimated 4, which requires the New
+Reanimated). SDK 54 and later install Reanimated 4, which requires the New
 Architecture (already on — see `app.config.js`'s `newArchEnabled`) and moved its
 Babel plugin into a separate `react-native-worklets` package. Symptom:
 
@@ -886,8 +888,15 @@ Current status, as of this writing:
   hard crash or blank white screen, without losing any saved
   AsyncStorage data.
 - **App Store Connect metadata** (description, "What to Test" notes,
-  privacy questionnaire guidance, support URL) — drafted separately, not
-  checked into this repo.
+  privacy questionnaire guidance, review notes, screenshot shot list,
+  blockers): `League-Base-Store-Info.md` (copy-paste reference, reviewed
+  Dec 11, 2026 for the off-season build).
+- **Privacy policy**: `PRIVACY.md`, updated Dec 11, 2026. It lists the
+  exact local storage and the public hosts the app contacts. Keep it in
+  sync with the code: any new network host, stored value, SDK or analytics
+  means updating `PRIVACY.md`, the About screen and Store Info Section 5.
+- **Attribution**: the About screen carries Riot Games' standard fan-project
+  disclaimer and credits Liquipedia and lolesports.com.
 - **Apple Developer Program enrollment**: done.
 - **EAS setup**: done — `eas-cli` installed, `eas build:configure` run,
   first real `eas build` (UAT) completed successfully, `eas submit`
@@ -923,10 +932,12 @@ build with a plain `eas build` is not automatic — use the npm scripts, and
 commit `version.json` afterwards. The About screen shows the live version and
 whether it's a UAT or Release build.
 
-App Privacy is worth knowing goes in easily here: **this app collects no
-user data at all.** No accounts, no analytics, no backend. The only thing
-stored is a favorite-team/theme preference, saved locally on-device via
-AsyncStorage, never transmitted anywhere. (If crash reporting is ever
+App Privacy goes in easily here: **this app collects no user data at all.**
+No accounts, no analytics, no backend. Stored locally on-device via
+AsyncStorage and never transmitted: the favorite team, theme preference, a
+one-time season-end notice flag, and a temporary cache of public API
+responses (`cache:` keys). Network use is read-only: lolesports.com's public
+API, plus team logos from liquipedia.net and lolesports.com image servers. (If crash reporting is ever
 added — discussed as a possible improvement, not yet built — this answer
 changes to include diagnostic data specifically, still a low-scrutiny
 category but no longer literally nothing.)
@@ -954,6 +965,20 @@ To go back to in-season mode, work through the checklist in Section 12.
 
 ## 12. Roadmap (genuinely open, not yet built)
 
+- **Store release checklist** (details in `League-Base-Store-Info.md`):
+  1. Set a version higher than the live store version
+     (`node scripts/bump-version.js x.y.z`) and commit `version.json`.
+  2. Commit `package.json` / lockfile (`expo-constants` was added for the
+     About screen).
+  3. Push the updated `PRIVACY.md`; the GitHub URL used for 1.0 stays the
+     same. Confirm it loads publicly.
+  4. Re-check `teams.json` `lastUpdated` and finish any rosters you can.
+  5. Take iPhone 6.9" screenshots from the off-season UI (no
+     standings/VOD shots). The app is iPhone-only (`supportsTablet: false`).
+  6. `eas build --platform ios --profile store`, then `eas submit`.
+  7. Paste listing text, review notes (explaining off-season mode) and the
+     privacy answers ("Data Not Collected") from Store Info.
+  8. Optional: have a lawyer glance at `PRIVACY.md`.
 - **Real visual elimination bracket renderers for Play-Ins (single-elim
   tree) and Playoffs (double-elim, separate Upper/Lower Bracket paths) —
   confirmed genuinely different shapes from each other via real
@@ -975,9 +1000,12 @@ To go back to in-season mode, work through the checklist in Section 12.
 - **LCP 2027 format:** Riot announced all LCP teams start in domestic
   leagues (PCS/VCS/LJL) with the best qualifying into the LCP; details are
   TBD, so the LCP region screen may need a format note.
-- **Off-season data to finish:** coaches and substitutes are TBD for every
-  team; the OPT logo URL and the NS logo haven't been verified rendering
-  in-app.
+- **Off-season data to finish** (as of Dec 11, 2026; 56 active teams, 34
+  with confirmed rosters): all 12 LPL teams are unconfirmed, CBLOL still has
+  FURIA, RED Canids and KaBuM! open, and 7 of 8 LCP teams are open. Named
+  coaches exist for 20 teams; the rest show a single TBD Head Coach. The
+  `lolesportsSlug` for Saigon Warriors (`SW`) is an unverified placeholder,
+  and the OPT and NS logos haven't been verified rendering in-app.
 - **LPL's VOD gap has a possible community-sourced fallback**
   (Leaguepedia's Cargo API), genuinely built and confirmed working — but
   parked (`src/api/leaguepediaClient.ts`, not deleted) after its rate

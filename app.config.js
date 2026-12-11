@@ -38,7 +38,7 @@ module.exports = {
     assetBundlePatterns: ['**/*'],
     icon: './assets/icon.png',
     ios: {
-      supportsTablet: true,
+      supportsTablet: false, // iPhone-only: no iPad screenshot set needed for the store
       // Answers App Store Connect's encryption-compliance prompt
       // permanently, in the binary itself, instead of needing to answer
       // it manually on every single future submission — accurate for

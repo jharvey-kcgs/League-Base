@@ -1,24 +1,21 @@
 # Privacy Policy for League Base
 
-**Last updated: September 2026**
+**Last updated: December 11, 2026**
 
-This is a starting draft, not a document reviewed by a lawyer — accurate
-to how the app actually works today, but worth a second look before
-treating it as final, especially if the app's data handling ever
-changes.
+League Base is a companion app for League of Legends esports. This page
+explains, in plain language, what the app does and does not do with
+information.
 
 ## The short version
 
-League Base does not collect, store, or transmit any personal
-information about you. There is no account, no login, and no server of
-ours in the middle. The only data the app touches is:
+League Base does not collect, store on a server, or transmit any
+personal information about you. There is no account, no login, and no
+server of ours in the middle. The app only does two things with data:
 
-- **Your favorite team and theme preference** — stored only on your own
-  device, never sent anywhere
-- **Public League of Legends esports data** (team rosters, match
-  schedules, results, standings, VODs) — fetched directly from
-  lolesports.com's own public API, the same data anyone can see on
-  their website
+- **Saves a few preferences on your own device** — never sent anywhere
+- **Fetches public League of Legends esports information** (rosters,
+  schedules, results, standings, brackets) and team logos from public
+  sources, the same data anyone can see on a website
 
 ## What we don't do
 
@@ -26,56 +23,82 @@ ours in the middle. The only data the app touches is:
 - No analytics, crash reporting, or usage tracking
 - No advertising, and no ad networks embedded in the app
 - No access to your contacts, photos, location, camera, or microphone
-- No data is ever sold, rented, or shared with any third party for
-  marketing purposes — there is no data collected to share in the
-  first place
+- No data is sold, rented, or shared with any third party for marketing
+  purposes — there is no personal data collected to share in the first
+  place
 
 ## What's stored on your device
 
-Two things, and only two things, are saved locally:
+The app saves these items locally, on your device only:
 
-1. **Your favorite team** — the team you pick during onboarding, used
-   to theme the app around that team's colors. You can change this
-   anytime in Settings.
+1. **Your favorite team** — the team you pick during onboarding, used to
+   theme the app around that team's colors. You can change it anytime
+   in Settings.
 2. **Your theme preference** — light mode, dark mode, or system default.
+3. **A one-time notice flag** — a single "seen" marker so the end-of-season
+   pop-up only appears once.
+4. **A temporary cache of public data** — copies of the public esports
+   data you've recently loaded (schedules, results, and similar), kept
+   briefly so screens load faster and still show something on a weak
+   connection. It contains nothing about you.
 
-Neither of these ever leaves your device. There is no backend server
-for this app to send them to, and no mechanism in the app that
-transmits them anywhere.
+None of this leaves your device. There is no backend server for the app
+to send it to, and no mechanism in the app that transmits it anywhere.
+Deleting the app deletes all of it.
 
-## Data from lolesports.com
+## Where the public data comes from
 
-League Base displays live League of Legends esports information — team
-names and logos, schedules, match results, standings, and video-on-demand
-links. This data is fetched directly from lolesports.com's own public,
-read-only API, the same publicly available data source anyone can view
-by visiting lolesports.com in a browser.
+To show esports information, the app makes read-only requests to these
+public sources:
 
-These requests are one-directional: the app asks lolesports.com for
-public sports data, and nothing about you (your identity, device, or
-usage of the app) is included in or sent along with that request beyond
-what's technically required for any standard internet connection to
-function (like your device's IP address, which lolesports.com's own
-servers would see the same way any website sees any visitor — this
-isn't something League Base adds, controls, or has access to itself).
+- **lolesports.com's public API** (`esports-api.lolesports.com`) —
+  schedules, results, standings, and bracket information.
+- **Image hosts** — team logos are loaded from public image addresses on
+  **liquipedia.net** and from lolesports.com's own image servers
+  (`static.lolesports.com`).
+
+These requests are one-directional: the app asks for public sports data
+and nothing about you (your identity, favorite team, or how you use the
+app) is included in them. Like any website or app that loads something
+from the internet, those servers can see your device's IP address and
+standard technical details (such as the app's user agent) as part of the
+connection itself. That is how the internet works in general — League
+Base doesn't add to it, control it, or receive it. Those services have
+their own privacy practices, which we don't control.
 
 Team names, logos, colors, and roster information shown in the app are
-also compiled from Liquipedia's publicly available pages.
+compiled from Liquipedia's publicly available pages and from
+lolesports.com.
+
+## Links to other sites
+
+Some screens contain links (for example, a team's official social media
+or lolesports.com). Tapping one opens that site in your browser or the
+relevant app. Those sites are separate from League Base and have their
+own privacy policies.
+
+## Trademarks
+
+League Base is an unofficial fan project. It isn't endorsed by Riot
+Games and doesn't reflect the views or opinions of Riot Games or anyone
+officially involved in producing or managing Riot Games properties. Riot
+Games, and all associated properties are trademarks or registered
+trademarks of Riot Games, Inc. Team names and logos belong to their
+respective owners.
 
 ## Children's privacy
 
 League Base does not knowingly collect any personal information from
-anyone, including children. Since the app has no account system, no
-data collection, and no way for anyone to submit personal information
-through it at all, there is nothing to collect regardless of the age
-of who's using it.
+anyone, including children. Since the app has no account system, no data
+collection, and no way for anyone to submit personal information through
+it, there is nothing to collect regardless of the age of who's using it.
 
 ## Changes to this policy
 
 If how this app handles data ever changes — for example, if a future
 version adds a feature that does collect or transmit information — this
-policy will be updated to reflect that honestly, with a new "Last
-updated" date at the top, before any such change ships.
+policy will be updated to say so, with a new "Last updated" date at the
+top, before that change ships.
 
 ## Contact
 
